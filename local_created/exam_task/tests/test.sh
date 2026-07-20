@@ -1,3 +1,13 @@
 #!/bin/bash
-set -euo pipefail
-pytest /tests/test_outputs.py
+
+pip install --no-cache-dir pytest pytest-json-ctrf
+
+mkdir -p /logs/verifier
+
+pytest --ctrf /logs/verifier/ctrf.json /tests/test_outputs.py
+
+if [ $? -eq 0 ]; then
+    echo 1 > /logs/verifier/reward.txt
+else
+    echo 0 > /logs/verifier/reward.txt
+fi

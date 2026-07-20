@@ -5,8 +5,9 @@ ENV PYTHONUNBUFFERED=1
 
 WORKDIR /app
 
-COPY . /app
+COPY app/analyze.py /app/analyze.py
+COPY data/access.log /app/access.log
 
-RUN pip install --no-cache-dir pytest
+RUN chmod +x /app/analyze.py
 
 CMD ["/bin/bash"]
